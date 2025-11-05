@@ -1,0 +1,81 @@
+:root{
+  --primary:#2d8f5a;
+  --accent:#f7b267;
+  --bg:#f6f8f9;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --max-width:1100px;
+  --radius:12px;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+/* Header */
+.header{
+  background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+  position:sticky;top:0;backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(15,23,42,0.04);
+  z-index:40;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.brand h1{margin:0;font-size:18px;letter-spacing:0.2px}
+nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+nav a{color:var(--primary);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px}
+nav a:hover{background:rgba(45,143,90,0.08)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:center;padding:36px 0}
+.hero-card{background:var(--card);padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+.hero-card h2{margin-top:0;font-size:28px}
+.hero-card p.meta{color:var(--muted);margin-bottom:18px}
+
+/* Image */
+.hero-figure img{width:100%;height:auto;border-radius:16px;display:block;object-fit:cover;box-shadow:0 12px 30px rgba(2,6,23,0.06)}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 22px rgba(2,6,23,0.04)}
+
+/* Projects list */
+.project-figure img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+
+/* Contact & footer */
+footer{margin-top:32px;padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* Form */
+form{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+label{display:block;margin-bottom:6px;font-weight:700}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #e6e9ee;margin-bottom:12px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small.meta{color:var(--muted);font-size:13px}
+
+/* Buttons */
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;border:none;text-decoration:none;font-weight:700;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid var(--primary);color:var(--primary)}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr 360px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;gap:18px}
+  .cards{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .brand img{width:48px;height:48px}
+}
